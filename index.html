@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALTIC × SPACEONE — Haute Horlogerie</title>
+  <meta name="description" content="BALTIC × SPACEONE. Precision beyond motion. A luxury timepiece engineered in darkness." />
+
+  <!-- Fonts: Cormorant Garamond (display serif) + Manrope (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Akatab:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PRELOADER
+  ============================================================ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <img class="site-logo site-logo--preloader" src="assets/logo.png" alt="Baltic × Spaceone" width="260" height="40" />
+      <span class="preloader__line"><span class="preloader__bar" id="preloaderBar"></span></span>
+      <span class="preloader__pct" id="preloaderPct">00</span>
+    </div>
+  </div>
+
+  <!-- Cinematic overlays: grain + vignette (fixed, above everything) -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursorDot"></div>
+    <div class="cursor__ring" id="cursorRing"></div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#" data-cursor="hover">
+      <!-- Two stacked logos crossfade between dark/gold themes -->
+      <img class="site-logo site-logo--nav site-logo--default" src="assets/logo.png" alt="Baltic × Spaceone" width="180" height="28" />
+      <img class="site-logo site-logo--nav site-logo--gold" src="assets/goldlogo.png" alt="Baltic × Spaceone" width="180" height="28" aria-hidden="true" />
+    </a>
+    <nav class="nav__links">
+      <a href="#sheet" data-cursor="hover">Maison</a>
+      <a href="#craft" data-cursor="hover">Craft</a>
+      <a href="#collection" data-cursor="hover">Collection</a>
+    </nav>
+    <a href="#cta" class="nav__cta magnetic" data-cursor="hover"><span class="magnetic__inner">Reserve</span></a>
+  </header>
+
+  <!-- ============================================================
+       HERO — pinned, video scrubbed by scroll
+  ============================================================ -->
+  <section class="hero hero-section" id="hero">
+
+    <!-- Three.js subtle particle dust (rendered behind text, over video) -->
+    <canvas class="hero__webgl" id="webgl"></canvas>
+
+    <!-- Scroll-driven watch animation — MP4 scrubbed by scroll -->
+    <div class="hero__video-wrap">
+      <video
+        class="hero__video"
+        id="heroVideo"
+        src="assets/landingwatch.mp4"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      <!-- Fallback shown if the video fails to load -->
+      <div class="hero__video-fallback" id="videoFallback"></div>
+    </div>
+
+    <!-- Edge fades so the video melts into black -->
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <!-- Headline state 1 — visible at start of scroll -->
+    <div class="hero__copy hero__copy--start hero__copy--campaign" id="heroCopyStart">
+      <h1 class="hero__campaign-title">
+        <span class="hero__campaign-line hero__campaign-line--white">SECONDE</span>
+        <span class="hero__campaign-line hero__campaign-line--gold">MAJEURE</span>
+      </h1>
+      <div class="hero__scroll-hint">
+        <span></span>
+        <p>Scroll to reveal</p>
+      </div>
+    </div>
+
+    <!-- Headline state 2 — fades in near the end of the scrub -->
+    <div class="hero__copy hero__copy--end hero__copy--campaign" id="heroCopyEnd">
+      <h2 class="hero__campaign-title hero__campaign-title--end">
+        <span class="hero__campaign-line hero__campaign-line--white">Precision</span>
+        <span class="hero__campaign-line hero__campaign-line--gold">Beyond Motion</span>
+      </h2>
+      <p class="hero__sub hero__sub--campaign">Calibre OBS-01 · Manufacture movement</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WATCH SELECTION — pinned scroll-scrub reveal
+       Two stacked layers; scroll progress crossfades Watch One → Two.
+  ============================================================ -->
+  <section class="selector watch-selector-section" id="selector">
+    <div class="selector__stage" id="selectorStage">
+      <!-- Slide 1 — BRUSHED (REPLACE: assets/watchone.webp) -->
+      <div class="selector__slide is-active" data-slide="0">
+        <div class="selector__media" style="background-image: url('assets/watchone.webp');"></div>
+        <div class="selector__overlay"></div>
+      </div>
+      <!-- Slide 2 — CHARBONNE (REPLACE: assets/watchtwo.webp) -->
+      <div class="selector__slide" data-slide="1">
+        <div class="selector__media" style="background-image: url('assets/watchtwo.webp');"></div>
+        <div class="selector__overlay"></div>
+      </div>
+
+      <!-- LIQUID GLASS WATCH SELECTOR START -->
+      <div class="selector__nav">
+        <div class="selector__glass" role="tablist" aria-label="Watch finish">
+          <span class="selector__capsule" id="selectorCapsule" aria-hidden="true"></span>
+          <button type="button" class="selector__btn is-active" data-slide="0" role="tab" aria-selected="true" data-cursor="hover">brushed</button>
+          <button type="button" class="selector__btn" data-slide="1" role="tab" aria-selected="false" data-cursor="hover">charbonne</button>
+        </div>
+      </div>
+      <!-- LIQUID GLASS WATCH SELECTOR END -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ARTISTS COLLABORATION — neumorphic card, carousel + story
+  ============================================================ -->
+  <section class="sheet artist-section video-bg-enabled" id="sheet">
+    <!-- ARTIST BACKGROUND VIDEO START — remove class video-bg-enabled to disable -->
+    <div class="sheet__video-bg" aria-hidden="true">
+      <video
+        class="sheet__video"
+        src="assets/background.webm"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="sheet__video-overlay"></div>
+    </div>
+    <!-- ARTIST BACKGROUND VIDEO END -->
+    <div class="sheet__card collaboration">
+      <div class="collaboration__carousel">
+        <div class="carousel" id="artistCarousel" aria-label="Featured collaborators">
+          <div class="carousel__dots" role="tablist" aria-label="Select artist">
+            <button type="button" class="carousel__dot is-active" role="tab" aria-selected="true" aria-label="Etienne Malec"></button>
+            <button type="button" class="carousel__dot" role="tab" aria-selected="false" aria-label="Jas Rewkiewicz"></button>
+            <button type="button" class="carousel__dot" role="tab" aria-selected="false" aria-label="Guillaume Laidet"></button>
+            <button type="button" class="carousel__dot" role="tab" aria-selected="false" aria-label="Théo Auffret"></button>
+          </div>
+
+          <div class="carousel__image-stage">
+            <div class="carousel__viewport carousel__viewport--images">
+              <article class="carousel__slide artist-card is-active" data-cursor="hover">
+                <div class="artist-image-wrap">
+                  <img class="artist-img artist-img--grey" src="assets/artists/artistone-grey.png" alt="Etienne Malec" loading="lazy" />
+                  <img class="artist-img artist-img--color" src="assets/artists/artistone-color.png" alt="" aria-hidden="true" loading="lazy" />
+                </div>
+              </article>
+              <article class="carousel__slide artist-card" data-cursor="hover">
+                <div class="artist-image-wrap">
+                  <img class="artist-img artist-img--grey" src="assets/artists/artisttwo-grey.png" alt="Jas Rewkiewicz" loading="lazy" />
+                  <img class="artist-img artist-img--color" src="assets/artists/artisttwo-color.png" alt="" aria-hidden="true" loading="lazy" />
+                </div>
+              </article>
+              <article class="carousel__slide artist-card" data-cursor="hover">
+                <div class="artist-image-wrap">
+                  <img class="artist-img artist-img--grey" src="assets/artists/artistthree-grey.png" alt="Guillaume Laidet" loading="lazy" />
+                  <img class="artist-img artist-img--color" src="assets/artists/artistthree-color.png" alt="" aria-hidden="true" loading="lazy" />
+                </div>
+              </article>
+              <article class="carousel__slide artist-card" data-cursor="hover">
+                <div class="artist-image-wrap">
+                  <img class="artist-img artist-img--grey" src="assets/artists/artistfour-grey.png" alt="Théo Auffret" loading="lazy" />
+                  <img class="artist-img artist-img--color" src="assets/artists/artistfour-color.png" alt="" aria-hidden="true" loading="lazy" />
+                </div>
+              </article>
+            </div>
+            <button type="button" class="carousel__arrow carousel__arrow--prev" aria-label="Previous artist" data-cursor="hover">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="carousel__arrow carousel__arrow--next" aria-label="Next artist" data-cursor="hover">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="carousel__viewport carousel__viewport--copy">
+            <article class="carousel__slide carousel__slide--copy is-active">
+              <div class="artist-card__info">
+                <h3 class="artist-card__name">Etienne Malec</h3>
+                <p class="artist-card__bio">Watch enthusiast and collector who has an eye for photography and product design. He understands and respects history but has no desire to live in the past.</p>
+              </div>
+            </article>
+            <article class="carousel__slide carousel__slide--copy">
+              <div class="artist-card__info">
+                <h3 class="artist-card__name">Jas Rewkiewicz</h3>
+                <p class="artist-card__bio">Creative director and cultural shapeshifter, Jas is the custodian of Baltic's identity. His art direction translates vintage subtlety into modern design.</p>
+              </div>
+            </article>
+            <article class="carousel__slide carousel__slide--copy">
+              <div class="artist-card__info">
+                <h3 class="artist-card__name">Guillaume Laidet</h3>
+                <p class="artist-card__bio">Serial watch entrepreneur, Guillaume is a catalyst for disruptive concepts. He anticipates the watchmaking of tomorrow and provides a structural framework for an audacious approach to reading time.</p>
+              </div>
+            </article>
+            <article class="carousel__slide carousel__slide--copy">
+              <div class="artist-card__info">
+                <h3 class="artist-card__name">Théo Auffret</h3>
+                <p class="artist-card__bio">Brilliant independent watchmaker, Théo brings a deep understanding of traditional horology, hand-finishing, and mechanical precision.</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="collaboration__story">
+        <div class="collaboration__text" id="collaborationStory">
+          <p class="collaboration__paragraph">People are tied together, not brands. There is seemingly no reason for entities like Baltic and SpaceOne to collaborate. Two philosophies are at odds. Baltic makes vintage-inspired watches, playing with traditional watchmaking's codes and modern construction. On the opposite side, SpaceOne offers spaceship-looking watches with a deconstructed approach to time reading.</p>
+          <p class="collaboration__paragraph">One blends heritage with precision. The other redesigns tomorrow for fun. Yet, the two are tied together by friendship.</p>
+          <p class="collaboration__paragraph">Foundation was laid in 2021 in Baltic's headquarters. French Watchmakers were invited to discover the brand's new office and share a moment together. Théo Auffret and Guillaume Laidet met on that occasion, making it the start of their friendship and what would become SpaceOne.</p>
+          <p class="collaboration__paragraph">Five years later, that bond gave life to a watch, the Seconde Majeure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4 · SECONDE MAJEURE — split product showcase
+  ============================================================ -->
+  <section class="seconde" id="seconde">
+    <div class="seconde__inner">
+      <div class="seconde__content" id="secondeContent">
+        <div class="seconde__text-cursor" id="secondeTextCursor" aria-hidden="true"></div>
+        <p class="seconde__label reveal-line">Seconde Majeure</p>
+        <h2 class="seconde__title">
+          <span class="seconde__hover-line reveal-line">Destructured</span>
+          <span class="seconde__hover-line reveal-line">Display</span>
+        </h2>
+        <p class="seconde__body seconde__hover-line reveal-line">The Seconde Majeure takes a kinematic approach to time reading. Time is decentralized, traditional hands make way for sapphire discs, all in favor of an exclusive complication module.</p>
+        <p class="seconde__body seconde__hover-line reveal-line">Hours are read at 12 o'clock and minutes at 6 o'clock, guided by an arrow ending crosshair. The forward-looking typography stamped on the discs brings contrast to the otherwise classic assembly. A large seconds hand glides above, bringing motion to the seemingly still composition and giving its name to the watch: Seconde Majeure.</p>
+        <a href="#" class="seconde__cta reveal-line magnetic" data-cursor="hover">
+          <span class="magnetic__inner">Preorder</span>
+        </a>
+      </div>
+
+      <div class="seconde__visual">
+        <div class="seconde__visual-stage" id="secondeVisual">
+          <figure class="seconde__slide is-active">
+            <img src="assets/watchone.webp" alt="Seconde Majeure — view one" loading="lazy" />
+          </figure>
+          <figure class="seconde__slide">
+            <img src="assets/watchtwo.webp" alt="Seconde Majeure — view two" loading="lazy" />
+          </figure>
+        </div>
+        <!-- LIQUID GLASS SECONDE SELECTOR START -->
+        <div class="seconde__nav">
+          <div class="seconde__glass" role="tablist" aria-label="Watch view">
+            <span class="seconde__capsule" id="secondeCapsule" aria-hidden="true"></span>
+            <button type="button" class="seconde__btn is-active" data-index="0" role="tab" aria-selected="true" data-cursor="hover">brushed</button>
+            <button type="button" class="seconde__btn" data-index="1" role="tab" aria-selected="false" data-cursor="hover">charbonne</button>
+          </div>
+        </div>
+        <!-- LIQUID GLASS SECONDE SELECTOR END -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 · EXCLUSIVE FINISHING — split video showcase
+  ============================================================ -->
+  <section class="finishing" id="finishing">
+    <div class="finishing__inner">
+      <div class="finishing__visual">
+        <div class="finishing__video-stage" id="finishingVideoStage">
+          <video
+            class="finishing__video is-active"
+            data-index="0"
+            src="assets/watchvideo1.webm"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <video
+            class="finishing__video"
+            data-index="1"
+            src="assets/watchvideo2.webm"
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+        </div>
+      </div>
+
+      <div class="finishing__content">
+        <p class="finishing__label">Charbonné</p>
+        <h2 class="finishing__title">
+          <span>Exclusive</span>
+          <span>Finishing</span>
+        </h2>
+        <p class="finishing__body">The watch is available with two different dial finishes: brushed or “Charbonné”.</p>
+        <p class="finishing__body">This decorative technique can be found on 19th century's precision clocks. Achieved with a piece of charcoal, it gives this sometimes matte, sometimes glossy aspect.</p>
+        <p class="finishing__body">Now one of Théo Auffret signatures, it may take up to three hours of labour.</p>
+        <div class="finishing__actions">
+          <a href="#" class="finishing__btn finishing__btn--dark magnetic" data-cursor="hover">
+            <span class="magnetic__inner">Preorder</span>
+          </a>
+          <a href="#" class="finishing__btn finishing__btn--gold magnetic" data-cursor="hover">
+            <span class="magnetic__inner">Watch the video</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIQUID GLASS FINISHING SELECTOR START -->
+    <div class="finishing__nav">
+      <div class="finishing__glass" role="tablist" aria-label="Dial finish video">
+        <span class="finishing__capsule" id="finishingCapsule" aria-hidden="true"></span>
+        <button type="button" class="finishing__opt is-active" data-index="0" role="tab" aria-selected="true" data-cursor="hover">brushed</button>
+        <button type="button" class="finishing__opt" data-index="1" role="tab" aria-selected="false" data-cursor="hover">charbonné</button>
+      </div>
+    </div>
+    <!-- LIQUID GLASS FINISHING SELECTOR END -->
+  </section>
+
+  <!-- ============================================================
+       6 · FEATURE VIDEO — scroll-scrub (fetaurevideo.mp4)
+  ============================================================ -->
+  <section class="features features-section" id="features">
+    <div class="features__video-wrap">
+      <video
+        class="features__video"
+        id="featureVideo"
+        src="assets/fetaurevideo.mp4"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="features__video-fallback" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2 · CRAFTSMANSHIP — bento grid
+  ============================================================ -->
+  <section class="craft" id="craft">
+    <div class="container">
+      <p class="section-label reveal-fade">02 — Craftsmanship</p>
+      <h2 class="section-title split-lines">Eighty-two components. Zero compromise.</h2>
+
+      <div class="bento">
+        <!-- CARD: Movement -->
+        <article class="bento__card bento__card--lg tilt-card" data-cursor="hover">
+          <div class="bento__glow"></div>
+          <!-- PLACEHOLDER IMAGE: replace with movement macro shot -->
+          <div class="ph-img bento__media"><span class="ph-img__label">Movement macro</span></div>
+          <div class="bento__body">
+            <span class="bento__index">I</span>
+            <h3>Manufacture Movement</h3>
+            <p>Calibre OBS-01, hand-finished. 26 jewels beating at 28,800 vph beneath a smoked exhibition caseback.</p>
+          </div>
+        </article>
+
+        <!-- CARD: Sapphire -->
+        <article class="bento__card tilt-card" data-cursor="hover">
+          <div class="bento__glow"></div>
+          <!-- PLACEHOLDER IMAGE: replace with sapphire glass detail -->
+          <div class="ph-img bento__media"><span class="ph-img__label">Sapphire detail</span></div>
+          <div class="bento__body">
+            <span class="bento__index">II</span>
+            <h3>Sapphire Crystal</h3>
+            <p>Box-domed, double anti-reflective. Nine on the Mohs scale — second only to diamond.</p>
+          </div>
+        </article>
+
+        <!-- CARD: Titanium -->
+        <article class="bento__card tilt-card" data-cursor="hover">
+          <div class="bento__glow"></div>
+          <!-- PLACEHOLDER IMAGE: replace with case profile shot -->
+          <div class="ph-img bento__media"><span class="ph-img__label">Titanium case</span></div>
+          <div class="bento__body">
+            <span class="bento__index">III</span>
+            <h3>Grade 5 Titanium</h3>
+            <p>Micro-blasted to a charcoal matte. Forty percent lighter than steel, twice as resolute.</p>
+          </div>
+        </article>
+
+        <!-- CARD: Water resistance -->
+        <article class="bento__card bento__card--wide tilt-card" data-cursor="hover">
+          <div class="bento__glow"></div>
+          <!-- PLACEHOLDER IMAGE: replace with water/depth shot -->
+          <div class="ph-img bento__media"><span class="ph-img__label">Depth test</span></div>
+          <div class="bento__body">
+            <span class="bento__index">IV</span>
+            <h3>100M Water Resistance</h3>
+            <p>Triple-gasket screw-down crown. Tested ten atmospheres below the surface, where light gives up.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3 · COLLECTION — product cards
+  ============================================================ -->
+  <section class="collection" id="collection">
+    <div class="container">
+      <p class="section-label reveal-fade">03 — The Collection</p>
+      <h2 class="section-title split-lines">Four expressions of the same silence.</h2>
+
+      <div class="products">
+        <!-- PRODUCT CARD — replace .ph-img with product photography -->
+        <article class="product tilt-card" data-cursor="hover">
+          <div class="product__glow"></div>
+          <div class="product__media">
+            <div class="ph-img"><span class="ph-img__label">Noir Origine</span></div>
+          </div>
+          <div class="product__info">
+            <h3>Noir Origine</h3>
+            <p class="product__spec">41mm · Titanium · Automatic</p>
+            <p class="product__price">$ 12,400</p>
+          </div>
+          <span class="product__cta">View Details <i>→</i></span>
+        </article>
+
+        <article class="product tilt-card" data-cursor="hover">
+          <div class="product__glow"></div>
+          <div class="product__media">
+            <div class="ph-img"><span class="ph-img__label">Éclipse GMT</span></div>
+          </div>
+          <div class="product__info">
+            <h3>Éclipse GMT</h3>
+            <p class="product__spec">42mm · Dual time · Ceramic bezel</p>
+            <p class="product__price">$ 15,900</p>
+          </div>
+          <span class="product__cta">View Details <i>→</i></span>
+        </article>
+
+        <article class="product tilt-card" data-cursor="hover">
+          <div class="product__glow"></div>
+          <div class="product__media">
+            <div class="ph-img"><span class="ph-img__label">Abysse 100</span></div>
+          </div>
+          <div class="product__info">
+            <h3>Abysse 100</h3>
+            <p class="product__spec">40mm · Diver · 100M</p>
+            <p class="product__price">$ 11,200</p>
+          </div>
+          <span class="product__cta">View Details <i>→</i></span>
+        </article>
+
+        <article class="product tilt-card" data-cursor="hover">
+          <div class="product__glow"></div>
+          <div class="product__media">
+            <div class="ph-img"><span class="ph-img__label">Lumen Réserve</span></div>
+          </div>
+          <div class="product__info">
+            <h3>Lumen Réserve</h3>
+            <p class="product__spec">39mm · 72h reserve · Hand-wound</p>
+            <p class="product__price">$ 18,700</p>
+          </div>
+          <span class="product__cta">View Details <i>→</i></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4 · SPECS — large animated numbers
+  ============================================================ -->
+  <section class="specs" id="specs">
+    <div class="specs__track">
+      <div class="spec" data-parallax-soft>
+        <span class="spec__num"><span class="count" data-target="72">0</span>H</span>
+        <span class="spec__label">Power Reserve</span>
+      </div>
+      <div class="spec" data-parallax-soft>
+        <span class="spec__num"><span class="count" data-target="100">0</span>M</span>
+        <span class="spec__label">Water Resistance</span>
+      </div>
+      <div class="spec" data-parallax-soft>
+        <span class="spec__num spec__num--word">Swiss</span>
+        <span class="spec__label">Manufacture Movement</span>
+      </div>
+      <div class="spec" data-parallax-soft>
+        <span class="spec__num">G<span class="count" data-target="5">0</span></span>
+        <span class="spec__label">Grade 5 Titanium</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 · FINAL CTA
+  ============================================================ -->
+  <section class="cta" id="cta">
+    <div class="cta__inner">
+      <h2 class="cta__title split-lines">Own the Moment.</h2>
+      <p class="cta__sub reveal-fade">Numbered editions. Allocation by request only.</p>
+      <a href="#collection" class="btn-liquid magnetic" data-cursor="hover">
+        <span class="magnetic__inner">
+          <span class="btn-liquid__label">Explore Collection</span>
+          <span class="btn-liquid__shine"></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__row">
+      <img class="site-logo site-logo--footer" src="assets/logo.png" alt="Baltic × Spaceone" width="150" height="24" />
+      <nav class="footer__links">
+        <a href="#sheet" data-cursor="hover">Maison</a>
+        <a href="#craft" data-cursor="hover">Craft</a>
+        <a href="#collection" data-cursor="hover">Collection</a>
+        <a href="#cta" data-cursor="hover">Contact</a>
+      </nav>
+      <span class="footer__legal">© MMXXVI — All time reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
